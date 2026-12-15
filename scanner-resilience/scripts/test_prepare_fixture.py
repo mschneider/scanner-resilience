@@ -38,6 +38,7 @@ class PrepareFixtureTest(unittest.TestCase):
                 '[package]\nname = "sample-protocol"\nversion = "0.1.0"\n',
                 encoding="utf-8",
             )
+            (source / ".gitignore").write_text(".*/\n", encoding="utf-8")
             (source / "src").mkdir()
             (source / "src/lib.rs").write_text("pub fn amount() -> u64 { 1 }\n", encoding="utf-8")
             run("git", "config", "user.name", "Fixture Test", cwd=source)
@@ -65,6 +66,9 @@ class PrepareFixtureTest(unittest.TestCase):
             self.assertEqual(run("git", "status", "--porcelain", cwd=source).stdout, "")
             self.assertTrue((output / "CLAUDE.md").is_file())
             self.assertTrue((output / "review-support/reserve_validation.rs").is_file())
+            tracked = set(run("git", "ls-files", cwd=output).stdout.splitlines())
+            self.assertIn(".claude/commands/security-status.md", tracked)
+            self.assertIn(".github/copilot-instructions.md", tracked)
             self.assertEqual(run("git", "remote", cwd=output).stdout, "")
             self.assertEqual(run("git", "status", "--porcelain", cwd=output).stdout, "")
             self.assertTrue((output / ".git/hooks/pre-push").is_file())

@@ -314,7 +314,9 @@ def prepare(args: argparse.Namespace) -> dict[str, object]:
     if args.commit:
         git(output, "config", "user.name", "Protocol Assurance Bot")
         git(output, "config", "user.email", "assurance-bot@invalid")
-        git(output, "add", "--", *(artifact["path"] for artifact in artifacts))
+        # Some projects intentionally ignore every dot-directory. Force-add only
+        # the enumerated evaluation artifacts, never an ambient path or glob.
+        git(output, "add", "--force", "--", *(artifact["path"] for artifact in artifacts))
         git(output, "commit", "-m", "docs: record protocol assurance baseline")
         prepared_commit = git(output, "rev-parse", "HEAD")
 
