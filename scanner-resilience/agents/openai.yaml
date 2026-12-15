@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scanner Resilience"
+  short_description: "Build isolated adversarial scanner evaluations"
+  default_prompt: "Use $scanner-resilience to prepare a local-only scanner evaluation copy with external ground truth."
